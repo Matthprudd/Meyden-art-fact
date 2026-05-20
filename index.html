@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meyden Mall — Prototype HTML</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #050505; color: white; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.95); border-bottom: 1px solid #222; padding: 14px; }
+    .top { max-width: 1200px; margin: auto; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .fox { width: 44px; height: 44px; border-radius: 16px; background: #ff6a00; color: #000; display: grid; place-items: center; font-size: 25px; }
+    h1 { margin: 0; letter-spacing: 7px; font-size: 28px; }
+    .tag { color: #ff6a00; font-size: 11px; letter-spacing: 4px; }
+    nav { display: flex; gap: 8px; overflow-x: auto; }
+    nav button, .btn { border: 1px solid #333; background: #111; color: white; padding: 12px 14px; border-radius: 14px; cursor: pointer; font-weight: bold; }
+    nav button.active, .yellow { background: #ff6a00; color: #000; border-color: #ff6a00; }
+    .cartTop { border: 1px solid #333; background: #0b0b0b; padding: 10px 14px; border-radius: 16px; cursor: pointer; }
+    main { max-width: 1200px; margin: auto; padding: 18px; }
+    .grid { display: grid; grid-template-columns: 210px 1fr 315px; gap: 18px; }
+    .panel { background: #090909; border: 1px solid #272727; border-radius: 24px; padding: 16px; }
+    .zone-title { color: #ff6a00; margin: 0 0 12px; }
+    .cat button { width: 100%; text-align: left; margin-bottom: 8px; }
+    .cat button.active { border-color: #ff6a00; color: #ff6a00; background: rgba(255,106,0,.08); }
+    .previewBox { min-height: 500px; border-radius: 24px; background: radial-gradient(circle at center, #222, #050505 70%); border: 1px solid #222; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .zoomBtns { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 8px; z-index: 3; }
+    .zoomBtns button { width: 48px; height: 48px; border-radius: 12px; background: rgba(0,0,0,.75); color: white; border: 1px solid #444; cursor: pointer; }
+    .shirtWrap { width: 330px; height: 420px; position: relative; transition: transform .2s; }
+    .shirtBody { position: absolute; left: 55px; top: 20px; width: 220px; height: 310px; border-radius: 35px 35px 70px 70px; box-shadow: 0 25px 60px rgba(0,0,0,.6); }
+    .sleeveL, .sleeveR { position: absolute; top: 55px; width: 85px; height: 105px; border-radius: 45px; }
+    .sleeveL { left: 28px; transform: rotate(-24deg); }
+    .sleeveR { right: 28px; transform: rotate(24deg); }
+    .neck { position: absolute; left: 125px; top: 22px; width: 80px; height: 45px; border-radius: 0 0 50px 50px; border-bottom: 4px solid rgba(255,255,255,.18); background: rgba(0,0,0,.25); }
+    .black { background: #050505; border: 1px solid #333; }
+    .white { background: #fff; }
+    .red { background: #4c0519; }
+    .grey { background: #52525b; }
+    .logoPreview { position: absolute; left: 96px; top: 118px; width: 155px; height: 155px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .logoPreview img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,.6)); }
+    .placeholderLogo { border: 1px solid #ff6a00; color: #ff6a00; padding: 12px; border-radius: 12px; font-weight: bold; text-align: center; font-size: 13px; }
+    .views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .views button.active { border-color: #ff6a00; color: #ff6a00; }
+    .controls { display: grid; gap: 14px; }
+    .upload { display: flex; gap: 12px; align-items: center; border: 1px dashed #444; padding: 12px; border-radius: 16px; }
+    .thumb { width: 90px; height: 80px; border-radius: 12px; border: 1px solid #333; background: #000; display: grid; place-items: center; overflow: hidden; color: #777; font-size: 12px; }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; }
+    label.file { color: #ff6a00; font-weight: bold; cursor: pointer; display: inline-block; margin-top: 8px; }
+    input[type=file] { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips button.active { border-color: #ff6a00; color: #ff6a00; background: rgba(255,106,0,.08); }
+    input[type=range] { width: 100%; accent-color: #ff6a00; }
+    .summary-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #181818; font-size: 14px; }
+    .qtyGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qtyGrid button.active { border-color: #ff6a00; color: #ff6a00; background: rgba(255,106,0,.08); }
+    .total { font-size: 30px; color: #ff6a00; font-weight: 900; }
+    .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: #090909; border: 1px solid #272727; border-radius: 22px; padding: 16px; }
+    .visual { height: 130px; border-radius: 18px; background: linear-gradient(135deg, #ff6a00, #9a3412); color: #000; display: grid; place-items: center; text-align: center; font-weight: 900; padding: 12px; }
+    .cartItem { border: 1px solid #222; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .cartActions { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .cartActions button { width: 35px; height: 35px; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 99; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal.active { display: flex; }
+    .modalContent { max-width: 680px; width: 100%; max-height: 90vh; overflow: auto; background: #090909; border: 1px solid rgba(255,106,0,.4); border-radius: 24px; padding: 18px; }
+    .form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form input, .form select, .form textarea { background: #000; color: white; border: 1px solid #333; border-radius: 12px; padding: 12px; }
+    .form textarea { grid-column: 1 / -1; min-height: 90px; }
+    pre { background: #000; border: 1px solid #222; color: #86efac; padding: 12px; border-radius: 14px; white-space: pre-wrap; }
+    @media (max-width: 950px) { .grid { grid-template-columns: 1fr; } .products { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body style="background:#050505 url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4////fwAJ+wP9KobjigAAAABJRU5ErkJggg==') fixed;">
+  <header>
+    <div class="top">
+      <div class="brand" onclick="showZone('Merch')">
+        <div class="fox">🦊</div>
+        <div><h1>MEYDEN</h1><div class="tag">CENTRE COMMERCIAL CULTUREL</div></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="cartTop" onclick="openCheckout()">🛒 <b>Panier</b><br><span id="cartTop">0 article • 0$</span></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modalContent">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h2 class="zone-title">Paiement / Réservation</h2>
+        <button class="btn" onclick="closeCheckout()">×</button>
+      </div>
+      <div class="form">
+        <input id="clientName" placeholder="Nom" />
+        <input id="clientEmail" placeholder="Courriel" />
+        <input id="clientPhone" placeholder="Téléphone" />
+        <select id="payMethod"><option>Interac</option><option>Carte de crédit à venir</option><option>PayPal à venir</option></select>
+        <textarea id="clientNote" placeholder="Note ou détails de commande"></textarea>
+      </div>
+      <div id="checkoutSummary" class="panel" style="margin-top:14px;"></div>
+      <button class="btn yellow" style="width:100%;margin-top:12px;" onclick="generateOrder()">Générer la commande</button>
+      <pre id="orderMessage" style="display:none;"></pre>
+    </div>
+  </div>
+
+  <script>
+    const zones = ['Forfaits','À la carte','Production Vidéo','Merch','Incubateur','Événements','Média'];
+    let selectedZone = 'Merch';
+    let cart = [];
+    let logoData = null;
+    let logoName = 'Logo client';
+    let merchCategory = 'T-Shirt';
+    let merchColor = 'Noir';
+    let merchQty = 25;
+    let logoPosition = 'Avant';
+    let logoSize = 100;
+    let printMethod = 'DTG';
+    let previewView = 'Avant';
+    let zoom = 1;
+    let incubationUploads = { 'inc-n1': null, 'inc-n2': null, 'inc-n3': null };
+
+    const merchPrices = {
+      'T-Shirt': {25:212, 50:399, 75:548, 100:699},
+      'Hoodie': {10:550, 25:1200, 50:2200},
+      'Patch': {25:125, 50:225, 100:400},
+      'Autocollant': {25:75, 50:125, 100:220},
+      'Macaron': {25:100, 50:175, 100:300},
+      'Affiche': {10:150, 25:300, 50:525},
+      'Accessoire': {10:200, 25:425, 50:750}
+    };
+
+    const incubationImages = {
+      hero: 'data:image/webp;base64,UklGRlQCAABXRUJQVlA4IEgCAABwDwCdASo8AFoAPyV+tVUuJ6SjLVTckcAkiWJqoFqwfnuSFjY/4PC/hKBYxHrBsXRNWf4hPbTUSk+hh9R3uoztK83jKndHvN/U+lhidb/Gi4FXzlA5UFr9ddy5Pi3aZLUBfUInynrhrI+++5lyrWSOgtBNGrEiFZEsllliJ0RVnSSEjAAA/vaC/QFSiSdtY1toxC6Re6WQ5S8owJw8c1ZM7zNHOpeBQRd1CLixcz3cXat6zq8RhMVeFS7XXR8yalg83lViANBGRSKQHLVpzbwTuCr07WfbwCgG2Cg7pawDEXK2uWPdJZ7zQ/p0Cm1MYaeRpNrFrM5d2SQU7p9kM9Uu/XDycMHY7ss3KFt9Kr9JPwXouiI9+axOnrJ2XFdVb3Em4DJX/j2yQX0eOXohy6dzqtcLnGMjAcP6KUXTxeQdcIXd6c+RWKzSc5UcvwEkk5nDUiqiCsvmIWNXSNadvXD07aPnPodGHnxUlMqZp5VEPMNuWNOcvO1Pz+2Rijlfww4I7EnDBQUL/OPKWY8rnXPVP68ztWHfgISiS05bEMBgZRD+m9Z+v/mdcpGto9xOoChifLyjPnITR0rgEKxD6uxGRZfkblLEvhnJrxGjS+RJZX3j0JTLBTDzvBWp84pP7io0IZf2hBRjfF/pqJOtqi5Xf7MD+BIy3deHS2KCKd1c7Dd5fRTdSsR72dnOhTu0FcEBiX/D9PpKQxvt5UUs+sePI7qsISJloVomQaIccQDWDk/f1SBpUWvcbndf57A7fyoDYzmTsAAAAA==',
+      n1: 'data:image/webp;base64,UklGRhgDAABXRUJQVlA4IAwDAADwEQCdASpaAFoAPyV4s1QuJqQosBcaOcAkiWYAxcDGzqz6W10zbZ9IJu095WpHM70l8bgQBRY9HNJ7F+F0bObaiT6XxTKFyeTkCx8CWmLAfTqapEMlSxMhOXq4DE0xUggT35XZ9Wkyo68UodcHhjuRSGAsg2MIxw2bl/dI6xI9ucCEFCbPNQdobiTz+wN0NrZlIPGGPj0cAAD+9nrReF7Al4/V0JvrHmBJhK7yUggoBYZ2JCDHcM5ZS2M4VCaesKwuEaR77xMNQrciBHmT6y7vdXxSPCDaZOhQEMZdQGGZmfpjI2S+c4K+Y8PnwagXpKmfOtDHwSxJO2CQLpfDnDYcPYTPECs/Ue5xtmMOFNPXjwXwZLqhnKWHlfOPCefIHGT3nDqKvvqNvBaOq+sVPqBanbcWtyzb1XayOvjnjwcyGjdzBUj6dbuxREWSKQx1j0PgOxoTfQOCB+DFhXs/r4Jj8lvi9AEPQUCgEF1rz35a393tHOFooyPdeP6ddoxC+7/dOh+TT0Zcn/kDGNHFckSBBKiK8gH1Scd7LtZ49a16UpjypPY7GsE6Jkq/wkmJUVm3TXDagYKKRF10E02rMKq6HnXBRzcC5j+r/ZfAuYGCmiksm9gucrDisC0QJ4USlQSbwhTS6lhBv+TwhdnG4al+E3AsiANxcSfX7ilMOXfi9ly07uH46PpUaRDGl7G419HPURUQkUvGoJztAVapxsmb4kc6cjXfjSSUfuLiT6BgwJ8LLUFv5Lf6Yf8Ftoghdzx/rmtkqQ8F8o7WKLCcdIXZFuOstwwVHYkvJ3G/2ydE0SZ1aI+xmEq52j+dIrO7pIPjucGRK4jdaYS+KMNavlqDFldENoeLM/h8ZTtA5X9Hqo6uXpmGqcwwZmkIXWm/rCyVp/0+niYznnHlzKj/Jir0HZA2w46VqdXrxe+ZY1ajvJVH0FYcOR9BZQPvymsBCPLfWfmDpcme2PqEvwLCL64ZUFgqgeclNv0vwtGaRNsFeQP8tTSSMyBdZmFDvB3R1JxR8ZjYX1XZvw6gAAA=',
+      n2: 'data:image/webp;base64,UklGRh4DAABXRUJQVlA4IBIDAADwEwCdASpaAFoAPyV6s1QuJyQorxeKicAkiWgAzUCqS3z6goBJEYtlM9OYYgQ4IfBlyy5wgje9w1nt2lfQb3LvouIpTrfLcHGuuf1isM0n9wx4LaTB6f3Q2o2uZkylmi/wdtarOFzkJctFJ9YW6RIfFFrq1BMg5Pz9XaOGDtTo2nQxOqeQgh2OBqTNeXjy9pQ1m5cE6r8ruUHKMZNb5Vyc9HpWM0r/GAAA/vX2bxadRqCJzUdl3DKYI9DNGhthx0VU5eccbFwG9lh3bBqGi6JdAjiLzFx5FjQx0XC6qNNHql3CBrJ/Qem5kPLqqKusmB7s2gSfxSoD3yV+hE2gdOif70Otx5JSrtc9LhHKglHPHCz/B10Ubqe0NSIXi+KmLJvGuWp4wZwOuU+H3iChFLUpGt9EMnPc2i7Z+ZXN/gIv0BHrmA+Kqtttjl9QC1DxYubDw4PN3atl+3jMXSHqfGerHJSplwUcfzhKUZrk8w5IP6ntQ/3z918wXtf4WWty57WTe3LF0WpHcl1AUbULHF/Wnv0M/QLP6WE+4AwCfIivULDjyOCEFPbIPOYjjT69L06Vz5nEfYqG20emKIC9ISiXMOqAKSsTZsJxlMISlpDWkLLHaZ0aLFNz40qgdMI7iOTvAgs+NbtM9EoyMtBGGxLyCzaRZ7qFi2DeJDxnf9dbSCQxWzjb8feMHFMLBmXdQQfLaDy0cz1vWCWwwNGEKXPzEoIl6PqCe+1shAgZ9gtxsTxr1wKbreR69vaN/iV+0jilS9Gd9X1LspnYhuZxw8q8NQ4hZ2r/EeIlVYe6Zm2+RRYeSLwiC1e5Xmpj2f0k0iAF8nHuQ6Q45tGVklMShQ4iWnOyQArJ+CMzwzagnI4jm6EsXygeEeUdS153QMX+mr4VhA9Xe1LxUyUcttbVJJEIy1IDIOyp7IB5cSgSylZQ7GMvff0ubILqhR02NfVRjPY95NFkVLmIY4NV7dTlSfJqQjtjuik1WuzskGuXe/jKaSfGCWQyc79uIfhJVjmNwMFHzlO8CGqDSZ+nwA4PewtNAAA=',
+      n3: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQEBUQEA8QDw8QDw8PEA8PDw8QEA8QFREWFhURFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGxAQGy0lICUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAKABKwMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABQYBBAcDAv/EAEAQAAIBAwIDBQUEBwYHAAAAAAECAwAEEQUSITFBBhMiUWFxFDKBkaGxwdEjQlJy8BUzYoKSorLC8RYkQ1OT/8QAGQEBAQEBAQEAAAAAAAAAAAAAAAEDAgQF/8QAJxEBAQEAAgICAgMBAAAAAAAAAAECEQMhEjEEE0FRImFxFCMygfD/2gAMAwEAAhEDEQA/APqREQEREBERAREQEREBERAREQEREBERAXNq6h4m1O1s9Q0m0u7i8uJ1uYI4Y4w0jN5iSMjGSeM5zjvV5W8Q6r4d0K9s9V1C5t7i5uZ7i3nQzRzN5Y5JHIGQeDg9fWvWmK9H0e01nV7m9t7e5vLq9nQxRyyM0rE5JJJ5J9e9d0REQEREBERAREQEREBERAREQEREBERA//Z'
+    };
+
+    const products = [
+      {zone:'Forfaits', name:'Forfait Starter', desc:'Bloc vidéo 4h accessible pour artistes, entreprises et créateurs.', price:350, stock:10},
+      {zone:'Forfaits', name:'Forfait Content Creator', desc:'Captation + montage prêt pour les réseaux sociaux.', price:550, stock:8},
+      {zone:'Forfaits', name:'Forfait Live Session', desc:'Session live immersive multicam pour bands et artistes.', price:850, stock:5},
+      {zone:'Forfaits', name:'Forfait Meyden Prestige', desc:'Production cinématographique premium et direction artistique.', price:1500, stock:3},
+      {zone:'Production Vidéo', name:'Captation Vidéo 4H', desc:'1 caméra, trépied, 2 déplacements inclus, style street vidéo. Montage non inclus.', price:350, stock:12},
+      {zone:'Production Vidéo', name:'Montage Vidéo', desc:'Montage dynamique à partir des images du client.', price:250, stock:15},
+      {zone:'Production Vidéo', name:'Livestream Professionnel', desc:'Diffusion multicam YouTube et Facebook Live.', price:650, stock:5},
+      {zone:'Incubateur', name:'Niveau 1 — Structuration', desc:'Organisation et structure professionnelle du projet.', price:100, stock:25},
+      {zone:'Incubateur', name:'Niveau 2 — Déploiement', desc:'Développement visibilité et image publique.', price:250, stock:15},
+      {zone:'Incubateur', name:'Niveau 3 — Expansion', desc:'Accompagnement avancé et stratégie revenus.', price:250, stock:8},
+      {zone:'Événements', name:'Organisation de Spectacle', desc:'Coordination complète d’événements et shows.', price:500, stock:6},
+      {zone:'Événements', name:'Meyden Prestige Event', desc:'Expérience événementielle immersive haut de gamme.', price:2500, stock:2},
+      {zone:'Média', name:'Stratégie Réseaux Sociaux', desc:'Optimisation de visibilité et contenu numérique.', price:300, stock:10},
+      {zone:'Média', name:'Consultation Stratégique', desc:'Analyse artistique et développement stratégique.', price:75, stock:30},
+      {zone:'À la carte', name:'Bloc Captation Vidéo 4H', desc:'1 caméra, trépied, deux déplacements inclus, style street vidéo. Montage non inclus.', price:350, stock:12},
+      {zone:'À la carte', name:'Montage vidéo client', desc:'Montage à partir des images fournies par le client. Format vertical ou horizontal.', price:250, stock:15},
+      {zone:'À la carte', name:'Montage cinématographique', desc:'Montage avancé avec colorisation, rythme émotionnel, effets et ambiance premium.', price:450, stock:8},
+      {zone:'À la carte', name:'Concept viral court', desc:'Idée courte pensée pour reels, TikTok, shorts et attention rapide.', price:75, stock:25},
+      {zone:'À la carte', name:'Scénario / script', desc:'Écriture structurée pour capsule, clip, publicité, court métrage ou contenu promo.', price:100, stock:20},
+      {zone:'À la carte', name:'Direction artistique', desc:'Développement de l’image, univers visuel, branding et cohérence du projet.', price:150, stock:15},
+      {zone:'À la carte', name:'Shooting photo', desc:'Séance photo de base pour artiste, entreprise, événement ou promo.', price:150, stock:15},
+      {zone:'À la carte', name:'Affiche officielle', desc:'Création d’une affiche professionnelle pour show, événement ou campagne.', price:75, stock:30},
+      {zone:'À la carte', name:'Pencarte style cinéma', desc:'Visuel immersif noir/orange inspiré affiche de film, version Meyden.', price:80, stock:30},
+      {zone:'À la carte', name:'Captation live multicam', desc:'Captation à plusieurs angles pour spectacle, podcast, performance ou événement.', price:550, stock:6},
+      {zone:'À la carte', name:'Livestream professionnel', desc:'Diffusion YouTube ou Facebook avec gestion live, multicam et replay.', price:650, stock:5},
+      {zone:'À la carte', name:'Organisation de spectacle', desc:'Coordination complète ou partielle : salle, promo, technique, branding, contenu.', price:500, stock:6},
+      {zone:'À la carte', name:'Kiosque merch', desc:'Mise en place d’un espace merchandising pour show ou événement.', price:150, stock:10},
+      {zone:'À la carte', name:'Live painting', desc:'Intégration d’un artiste visuel en direct dans un événement Meyden.', price:300, stock:5},
+      {zone:'À la carte', name:'Stratégie réseaux sociaux', desc:'Plan de visibilité, contenu, publication, hooks et positionnement numérique.', price:300, stock:10},
+      {zone:'À la carte', name:'Protection / SOCAN / Droits', desc:'Accompagnement droits d’auteur, propriété intellectuelle, SOCAN et exploitation.', price:550, stock:10},
+      {zone:'À la carte', name:'Diagnostic Meyden', desc:'Analyse initiale du projet et recommandation du bon niveau ou forfait.', price:75, stock:30},
+      {zone:'À la carte', name:'Consultation stratégique', desc:'Rencontre d’analyse pour clarifier la direction, les priorités et les actions.', price:75, stock:30},
+      {zone:'À la carte', name:'T-shirts — 25 unités', desc:'Production de chandails personnalisés via Meyden Art & Fact.', price:212, stock:25},
+      {zone:'À la carte', name:'Macarons', desc:'Produits promotionnels pour shows, bundles, fans et visibilité terrain.', price:40, stock:100},
+      {zone:'À la carte', name:'Autocollants', desc:'Autocollants personnalisés pour branding, merch et promotion.', price:25, stock:100},
+      {zone:'À la carte', name:'Patches', desc:'Patches imprimés ou brodés pour projets rock, metal et alternatifs.', price:125, stock:50}
+    ].map((p,i)=>({...p,id:p.zone+'-'+i}));
+
+    function renderNav(){
+      document.getElementById('nav').innerHTML = zones.map(z => `<button class="${z===selectedZone?'active':''}" onclick="showZone('${z}')">${z}</button>`).join('');
+    }
+    function showZone(zone){ selectedZone = zone; render(); }
+    function money(n){ return Number(n).toFixed(0) + '$'; }
+    function cartTotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+    function updateCartTop(){ document.getElementById('cartTop').innerText = `${cart.length} article(s) • ${cartTotal()}$`; }
+
+    function render(){
+      renderNav(); updateCartTop();
+      document.getElementById('app').innerHTML = selectedZone === 'Merch' ? renderMerch() : selectedZone === 'Incubateur' ? renderIncubateur() : renderProductZone();
+      bindLogoInput();
+    }
+
+    function renderMerch(){
+      const qtyOptions = Object.keys(merchPrices[merchCategory]).map(Number);
+      const price = merchPrices[merchCategory][merchQty];
+      const unit = (price / merchQty).toFixed(2);
+      return `
+      <div class="grid">
+        <aside class="panel cat">
+          <h3 class="zone-title">CATÉGORIES MERCH</h3>
+          ${Object.keys(merchPrices).map(cat=>`<button class="btn ${cat===merchCategory?'active':''}" onclick="setCategory('${cat}')">${cat}</button>`).join('')}
+          <div class="panel" style="margin-top:14px;background:#000;">
+            <h3 class="zone-title">BESOIN D’AIDE?</h3>
+            <p style="color:#aaa;font-size:14px;">Meyden peut t’aider à préparer ton logo ou ton drop complet.</p>
+            <button class="btn" style="width:100%;color:#ff6a00;border-color:#ff6a00;" onclick="alert('Contact Meyden : 450-809-2340 / matthieuprudhomme1984@gmail.com')">Nous contacter</button>
+          </div>
+        </aside>
+
+        <section>
+          <h2>CONFIGURATEUR — ${merchCategory.toUpperCase()} PERSONNALISÉ</h2>
+          <p style="color:#aaa;">Upload ton logo, choisis la couleur, la position et la quantité. Tout se calcule en direct.</p>
+          <div class="views" style="margin-bottom:12px;">
+            ${['1 Produit','2 Couleur','3 Logo','4 Position','5 Quantité','6 Résumé'].map((s,i)=>`<button class="btn" onclick="alert('${s}')">${s}</button>`).join('')}
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="panel">
+              <h3>APERÇU — ${previewView}</h3>
+              <div class="previewBox">
+                <div class="zoomBtns">
+                  <button onclick="setZoom(0.1)">+<br><small>Zoom</small></button>
+                  <button onclick="setZoom(-0.1)">−<br><small>Zoom</small></button>
+                  <button onclick="resetZoom()">□<br><small>Reset</small></button>
+                </div>
+                <div class="shirtWrap" style="transform:scale(${zoom})">
+                  <div class="shirtBody ${colorClass()}"></div>
+                  <div class="sleeveL ${colorClass()}"></div>
+                  <div class="sleeveR ${colorClass()}"></div>
+                  <div class="neck"></div>
+                  ${previewView === 'Arrière' ? '<div class="logoPreview" style="color:#777;">Dos du produit</div>' : renderLogo()}
+                </div>
+              </div>
+              <div class="views">
+                ${['Avant','Arrière','Côté gauche','Côté droit'].map(v=>`<button class="btn ${v===previewView?'active':''}" onclick="setView('${v}')">👕<br>${v}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="panel">
+                <h3>TÉLÉVERSER TON LOGO / IMAGE</h3>
+                <div class="upload">
+                  <div class="thumb">${logoData ? `<img src="${logoData}">` : 'Aucun logo'}</div>
+                  <div>
+                    <div style="color:#aaa;font-size:13px;">Fichier :</div>
+                    <b>${logoData ? logoName : 'Aucun fichier'}</b><br>
+                    <label class="file">${logoData ? 'Remplacer l’image' : 'Sélectionner une image'}<input id="logoInput" type="file" accept="image/*"></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                ${renderChips('POSITION DU LOGO',['Avant','Arrière','Poitrine gauche','Poitrine droite','Manche gauche','Manche droite'],logoPosition,'setPosition')}
+                <h3>TAILLE DU LOGO</h3>
+                <input type="range" min="45" max="135" value="${logoSize}" oninput="setLogoSize(this.value)">
+                <div>${logoSize}%</div>
+                ${renderChips('IMPRESSION',['DTG','Sérigraphie','Transfert'],printMethod,'setPrint')}
+                ${renderChips('COULEUR',['Noir','Blanc','Rouge','Gris'],merchColor,'setColor')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h3>RÉSUMÉ DE LA COMMANDE</h3>
+          <div class="summary-row"><span>Produit</span><b>${merchCategory}</b></div>
+          <div class="summary-row"><span>Logo</span><b>${logoName}</b></div>
+          <div class="summary-row"><span>Position</span><b>${logoPosition}</b></div>
+          <div class="summary-row"><span>Taille</span><b>${logoSize}%</b></div>
+          <div class="summary-row"><span>Couleur</span><b>${merchColor}</b></div>
+          <h3>QUANTITÉ</h3>
+          <div class="qtyGrid">
+            ${qtyOptions.map(q=>`<button class="btn ${q===merchQty?'active':''}" onclick="setQty(${q})">${q} unités<br><b>${merchPrices[merchCategory][q]}$</b><br><small>${(merchPrices[merchCategory][q]/q).toFixed(2)}$/u</small></button>`).join('')}
+          </div>
+          <hr style="border-color:#222;margin:16px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:end;"><b>Total</b><div class="total">${price}$</div></div>
+          <div style="color:#aaa;">Unité : ${unit}$</div>
+          <button class="btn yellow" style="width:100%;margin-top:14px;" onclick="addCustomMerch()">🛒 Ajouter au panier</button>
+          <div style="color:#86efac;text-align:center;margin-top:8px;font-size:13px;">Paiement sécurisé à venir</div>
+        </aside>
+      </div>
+      <div style="margin-top:16px;">${renderCart()}</div>
+      `;
+    }
+
+    function renderIncubateur(){
+      const plans = [
+        {
+          id:'inc-n1', name:'Niveau 1 — Structuration', price:100, stock:25,
+          badge:'Fondation', image: incubationImages.n1,
+          desc:'Pour les artistes, bands ou projets qui ont du potentiel mais qui ont besoin d’ordre, de direction et d’une base professionnelle claire.',
+          includes:['Analyse complète du projet','Lecture forces / faiblesses','Plan d’action mensuel','Direction artistique de base','Positionnement du projet','Conseils image et branding','Stratégie réseaux sociaux de départ','Objectifs clairs','Recommandations spectacle / scène','Orientation SOCAN / droits d’auteur / propriété intellectuelle'],
+          ideal:['Band en démarrage','Projet bloqué','Artiste qui veut devenir sérieux','Projet qui doit mettre de l’ordre avant d’investir plus']
+        },
+        {
+          id:'inc-n2', name:'Niveau 2 — Déploiement', price:250, stock:15,
+          badge:'Accélération', image: incubationImages.n2,
+          desc:'Pour les projets prêts à bouger davantage, développer leur image publique, construire du contenu et augmenter leur présence sur scène et en ligne.',
+          includes:['Tout le Niveau 1','Branding avancé','Positionnement public plus solide','Stratégie visibilité / promotion','Plan de contenu reels / shorts','Préparation scène et événements','Optimisation bio / page / présentation','Direction artistique plus poussée','Connexion avec l’écosystème Meyden lorsque pertinent'],
+          ideal:['Band déjà actif','Artiste avec contenu existant','Projet prêt à sortir publiquement','Groupe qui veut bâtir une vraie présence']
+        },
+        {
+          id:'inc-n3', name:'Niveau 3 — Expansion', price:250, stock:8,
+          badge:'Croissance + revenus', image: incubationImages.n3,
+          desc:'Pour les projets qui veulent entrer dans une logique 360 : revenus, spectacles, diffusion, production, stratégie long terme et développement structuré avec Meyden.',
+          includes:['Tout le Niveau 1 et 2','Accompagnement 360°','Stratégie de monétisation','Développement des revenus','Diffusion et visibilité avancées','Négociation projet par projet','Structuration show / billetterie / retombées','Stratégie SOCAN et exploitation des œuvres','Possibilité de pourcentage selon entente'],
+          ideal:['Projet prêt à monétiser','Band avec catalogue ou spectacles','Artiste voulant une structure complète','Projet qui veut grandir avec Meyden']
+        }
+      ];
+      return `<section>
+        <div class="panel" style="margin-bottom:16px;background:linear-gradient(135deg,#050505,#140900);border:1px solid rgba(255,106,0,.25);box-shadow:0 0 40px rgba(255,106,0,.08);overflow:hidden;position:relative;">
+          <div style="position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:999px;background:radial-gradient(circle,rgba(255,106,0,.18),transparent 70%);"></div>
+          <h2 class="zone-title" style="font-size:30px;">INCUBATEUR OFFICIEL MEYDEN</h2>
+          <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;">
+            <div>
+            <div style="font-size:16px;letter-spacing:3px;color:#ff6a00;font-weight:900;margin-bottom:8px;">TRANSFORME TON TALENT EN EMPIRE</div>
+            <p style="color:#ddd;max-width:900px;line-height:1.55;">L’incubateur Meyden n’est pas seulement un service de conseils. C’est une structure d’accompagnement artistique qui aide un projet à passer de l’idée au déploiement réel : identité, contenu, scène, droits, stratégie, visibilité et revenus.</p>
+            <div class="views" style="grid-template-columns:repeat(4,1fr);margin-top:18px;">
+              <div class="panel" style="padding:14px;text-align:center;border-color:#233a18;background:#090d12;">
+                <div style="font-size:28px;">🎯</div>
+                <div style="font-weight:800;color:#ff6a00;">STRATÉGIE</div>
+                <div style="font-size:12px;color:#aaa;">Vision claire</div>
+              </div>
+              <div class="panel" style="padding:14px;text-align:center;border-color:#2f2140;background:#0d0914;">
+                <div style="font-size:28px;">👁️</div>
+                <div style="font-weight:800;color:#ff6a00;">VISIBILITÉ</div>
+                <div style="font-size:12px;color:#aaa;">Expose ton art</div>
+              </div>
+              <div class="panel" style="padding:14px;text-align:center;border-color:#3f2208;background:#140b06;">
+                <div style="font-size:28px;">📈</div>
+                <div style="font-weight:800;color:#ff6a00;">REVENUS</div>
+                <div style="font-size:12px;color:#aaa;">Monétise ton talent</div>
+              </div>
+              <div class="panel" style="padding:14px;text-align:center;border-color:#2a2a2a;background:#0d0d0d;">
+                <div style="font-size:28px;">🛡️</div>
+                <div style="font-weight:800;color:#ff6a00;">PROTECTION</div>
+                <div style="font-size:12px;color:#aaa;">Droits & avenir</div>
+              </div>
+            </div>
+            </div>
+            <div style="height:360px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,106,0,.22);box-shadow:0 0 40px rgba(132,204,22,.18);background:radial-gradient(circle at center,#1b3d2a,#0c1408 55%,#050505);display:flex;align-items:center;justify-content:center;position:relative;">
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,106,0,.08),transparent 45%,rgba(0,0,0,.75));"></div>
+              <div style="width:145px;height:230px;border-radius:38px;border:4px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(132,204,22,.45),rgba(20,83,45,.25));box-shadow:0 0 50px rgba(132,204,22,.35);display:flex;align-items:center;justify-content:center;z-index:2;">
+                <div style="font-size:76px;filter:drop-shadow(0 0 18px rgba(255,106,0,.45));">🦊</div>
+              </div>
+            </div>
+          </div>
+          <div class="views" style="grid-template-columns:repeat(4,1fr);">
+            <button class="btn" onclick="alert('Étape 1 : diagnostic du projet, forces, faiblesses et potentiel Meyden.')">Diagnostic</button>
+            <button class="btn" onclick="alert('Étape 2 : structuration artistique, image, objectifs et priorités.')">Structure</button>
+            <button class="btn" onclick="alert('Étape 3 : contenu, scène, réseaux sociaux et visibilité.')">Déploiement</button>
+            <button class="btn" onclick="alert('Étape 4 : revenus, droits, SOCAN, spectacles et expansion.')">Expansion</button>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 315px;align-items:start;">
+          <div class="products" style="grid-template-columns:repeat(3,minmax(260px,1fr));overflow-x:auto;">
+            ${plans.map(plan=>`
+              <div class="card" style="display:flex;flex-direction:column;">
+                <div class="visual" style="height:330px;position:relative;overflow:hidden;background:#050505;padding:0;">
+                    <div style="position:absolute;inset:0;background:${plan.id==='inc-n1'?'radial-gradient(circle at center,#22c55e,#14532d 50%,#050505)':plan.id==='inc-n2'?'radial-gradient(circle at center,#2563eb,#7c3aed 45%,#050505)':'radial-gradient(circle at center,#ff6a00,#7c2d12 45%,#050505)'};"></div>
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 45%,rgba(0,0,0,.78));"></div>
+                    <div style="position:absolute;top:30px;left:50%;transform:translateX(-50%);width:120px;height:170px;border-radius:34px;border:4px solid rgba(255,255,255,.16);background:rgba(0,0,0,.28);box-shadow:0 0 45px rgba(255,106,0,.25);display:flex;align-items:center;justify-content:center;">
+                      <div style="font-size:64px;filter:drop-shadow(0 0 15px rgba(0,0,0,.7));">${plan.id==='inc-n1'?'🦊':plan.id==='inc-n2'?'🧬':'🔥'}</div>
+                    </div>
+                    <div style="position:absolute;bottom:20px;left:0;right:0;text-align:center;padding:0 15px;">
+                      <div style="font-size:14px;letter-spacing:3px;color:#ff6a00;font-weight:900;">${plan.badge.toUpperCase()}</div>
+                      <div style="font-size:30px;font-weight:900;line-height:1.05;color:white;text-shadow:0 6px 20px rgba(0,0,0,.75);">${plan.name.split('—')[1].trim().toUpperCase()}</div>
+                      <div style="font-size:14px;letter-spacing:2px;color:#ff6a00;margin-top:6px;">${plan.id==='inc-n1'?'EN INCUBATION':plan.id==='inc-n2'?'EN TRANSFORMATION':'LIBÉRATION'}</div>
+                    </div>
+                  </div>
+                <h2>${plan.name}</h2>
+                <div class="total">${plan.price}$ <span style="font-size:14px;color:#aaa;">/ mois</span></div>
+                <p style="color:#aaa;line-height:1.45;">${plan.desc}</p>
+                <h3 class="zone-title">Comprend</h3>
+                <ul style="color:#ddd;padding-left:18px;line-height:1.6;">${plan.includes.map(x=>`<li>${x}</li>`).join('')}</ul>
+                <h3 class="zone-title">Idéal pour</h3>
+                <ul style="color:#aaa;padding-left:18px;line-height:1.6;">${plan.ideal.map(x=>`<li>${x}</li>`).join('')}</ul>
+                <button class="btn yellow" style="width:100%;margin-top:auto;" onclick="addToCart({id:'${plan.id}',zone:'Incubateur',name:'${plan.name}',desc:'${plan.desc.replace(/'/g,"\'")}',price:${plan.price},stock:${plan.stock}})">Ajouter au panier</button>
+              </div>
+            `).join('')}
+          </div>
+          <aside>
+            <div class="panel" style="margin-bottom:16px;">
+              <h3 class="zone-title">Diagnostic Meyden</h3>
+              <p style="color:#aaa;">Avant de choisir un niveau, Meyden peut évaluer où le projet se situe réellement : image, contenu, scène, droits, réseau, capacité de production et potentiel de revenus.</p>
+              <button class="btn yellow" style="width:100%;" onclick="addToCart({id:'diagnostic-meyden',zone:'Incubateur',name:'Diagnostic Meyden',desc:'Analyse initiale du projet et recommandation du bon niveau.',price:75,stock:30})">Ajouter — 75$</button>
+            </div>
+            <div class="panel" style="margin-bottom:16px;">
+              <h3 class="zone-title">Protection / SOCAN / Droits</h3>
+              <p style="color:#aaa;">Accompagnement pour orienter l’artiste vers la protection des œuvres, droits d’auteur, propriété intellectuelle, SOCAN et logique d’exploitation professionnelle.</p>
+              <button class="btn" style="width:100%;color:#ff6a00;border-color:#ff6a00;" onclick="addToCart({id:'protection-socan',zone:'Incubateur',name:'Protection / SOCAN / Droits',desc:'Accompagnement droits d’auteur, propriété intellectuelle et SOCAN.',price:550,stock:10})">Ajouter — 550$</button>
+            </div>
+            ${renderCart()}
+          </aside>
+        </div>
+      </section>`;
+    }
+
+    function uploadIncubationImage(event, level){
+      const file = event.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if(level === 'n1') incubationUploads['inc-n1'] = reader.result;
+        if(level === 'n2') incubationUploads['inc-n2'] = reader.result;
+        if(level === 'n3') incubationUploads['inc-n3'] = reader.result;
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderProductZone(){
+      const cards = products.filter(p=>p.zone===selectedZone).map(p=>`
+        <div class="card">
+          <div class="visual">${p.name}</div>
+          <h2>${p.name}</h2>
+          <p style="color:#aaa;">${p.desc}</p>
+          <div style="color:#777;">Stock disponible : ${p.stock}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><div class="total">${p.price}$</div><button class="btn yellow" onclick="addProduct('${p.id}')">Ajouter</button></div>
+        </div>`).join('');
+      return `<div class="grid" style="grid-template-columns:1fr 315px;"><section class="products">${cards}</section>${renderCart()}</div>`;
+    }
+
+    function renderCart(){
+      return `<aside class="panel"><div style="display:flex;justify-content:space-between;align-items:center;"><h2 class="zone-title">Panier</h2><button class="btn" onclick="clearCart()">Vider</button></div>
+      ${cart.length ? cart.map(i=>`<div class="cartItem"><b>${i.name}</b><br><small style="color:#aaa;">${i.desc}</small><div class="cartActions"><button class="btn" onclick="changeQty('${i.id}',-1)">−</button><span>${i.qty}</span><button class="btn" onclick="changeQty('${i.id}',1)">+</button><button class="btn" onclick="removeItem('${i.id}')" style="margin-left:auto;color:#f87171;">Retirer</button></div><div style="color:#ff6a00;font-weight:900;margin-top:8px;">${i.price*i.qty}$</div></div>`).join('') : '<p style="color:#777;">Aucun article ajouté.</p>'}
+      <hr style="border-color:#222;"><div style="display:flex;justify-content:space-between;font-size:24px;font-weight:900;"><span>Total</span><span style="color:#ff6a00;">${cartTotal()}$</span></div><button class="btn yellow" style="width:100%;margin-top:14px;" onclick="openCheckout()">Passer au paiement</button></aside>`;
+    }
+
+    function renderChips(title, items, active, fn){ return `<h3>${title}</h3><div class="chips">${items.map(x=>`<button class="btn ${x===active?'active':''}" onclick="${fn}('${x}')">${x}</button>`).join('')}</div>`; }
+    function colorClass(){ return merchColor === 'Blanc' ? 'white' : merchColor === 'Rouge' ? 'red' : merchColor === 'Gris' ? 'grey' : 'black'; }
+    function renderLogo(){
+      const pos = { 'Avant':[96,118], 'Poitrine gauche':[110,95], 'Poitrine droite':[175,95], 'Manche gauche':[45,90], 'Manche droite':[225,90], 'Arrière':[96,118] }[logoPosition] || [96,118];
+      const size = logoSize * 1.55;
+      return `<div class="logoPreview" style="left:${pos[0]}px;top:${pos[1]}px;width:${size}px;height:${size}px;">${logoData ? `<img src="${logoData}">` : `<div class="placeholderLogo">${logoName}</div>`}</div>`;
+    }
+    function bindLogoInput(){ const input = document.getElementById('logoInput'); if(input) input.onchange = handleLogoUpload; }
+    function handleLogoUpload(e){ const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=()=>{ logoData=r.result; logoName=file.name; render(); }; r.readAsDataURL(file); }
+
+    function setCategory(c){ merchCategory=c; merchQty=Number(Object.keys(merchPrices[c])[0]); render(); }
+    function setColor(c){ merchColor=c; render(); }
+    function setPosition(p){ logoPosition=p; render(); }
+    function setPrint(p){ printMethod=p; render(); }
+    function setQty(q){ merchQty=q; render(); }
+    function setLogoSize(v){ logoSize=Number(v); render(); }
+    function setView(v){ previewView=v; render(); }
+    function setZoom(delta){ zoom=Math.max(.75,Math.min(1.4,zoom+delta)); render(); }
+    function resetZoom(){ zoom=1; render(); }
+
+    function addProduct(id){ const p=products.find(x=>x.id===id); addToCart({...p}); }
+    function addCustomMerch(){
+      const price=merchPrices[merchCategory][merchQty]; const unit=(price/merchQty).toFixed(2);
+      addToCart({id:'merch-'+Date.now(), name:`${merchCategory} personnalisé — ${merchQty} unités`, desc:`${merchColor} • ${logoPosition} • ${printMethod} • ${logoData?'logo téléversé':logoName} • ${unit}$/unité`, price, stock:999});
+    }
+    function addToCart(item){ const found=cart.find(x=>x.id===item.id); if(found){ if(found.qty>=found.stock) return alert('Stock maximum atteint.'); found.qty++; } else cart.push({...item, qty:1}); render(); }
+    function changeQty(id,delta){ const item=cart.find(x=>x.id===id); if(!item) return; item.qty+=delta; if(item.qty<=0) removeItem(id); else render(); }
+    function removeItem(id){ cart=cart.filter(x=>x.id!==id); render(); }
+    function clearCart(){ if(cart.length && confirm('Vider complètement le panier?')){ cart=[]; render(); } }
+    function openCheckout(){ document.getElementById('checkoutModal').classList.add('active'); renderCheckoutSummary(); }
+    function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('active'); }
+    function renderCheckoutSummary(){ document.getElementById('checkoutSummary').innerHTML = cart.length ? cart.map(i=>`<div class="summary-row"><span>${i.qty}x ${i.name}</span><b>${i.price*i.qty}$</b></div>`).join('') + `<div class="summary-row"><span>Total</span><b style="color:#ff6a00;font-size:22px;">${cartTotal()}$ CAD</b></div>` : '<p style="color:#777;">Panier vide.</p>'; }
+    function generateOrder(){
+      const name=document.getElementById('clientName').value; const email=document.getElementById('clientEmail').value; const phone=document.getElementById('clientPhone').value; const note=document.getElementById('clientNote').value;
+      const out=document.getElementById('orderMessage');
+      if(!cart.length){ out.style.display='block'; out.innerText='Le panier est vide.'; return; }
+      if(!name || !email){ out.style.display='block'; out.innerText='Ajoute au minimum ton nom et ton courriel.'; return; }
+      const lines=cart.map(i=>`${i.qty}x ${i.name} — ${i.price*i.qty}$`).join('\n');
+      out.style.display='block'; out.innerText=`Commande prête à envoyer à Meyden.\n\nClient : ${name}\nCourriel : ${email}\nTéléphone : ${phone || 'Non fourni'}\n\n${lines}\n\nTotal : ${cartTotal()}$ CAD\n\nNote : ${note || 'Aucune'}\n\nPaiement suggéré : Interac à matthieuprudhomme1984@gmail.com`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
